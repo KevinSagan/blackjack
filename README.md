@@ -1,0 +1,1 @@
+readme stub for blackjack api
