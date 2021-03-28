@@ -18,12 +18,15 @@ populateASuit(suits.DIAMONDS);
 populateASuit(suits.SPADES);
 Object.freeze(deck);
 
-const drawACard = (...drawnCards) => {
-    let card;
-    do {
-        card = getRandomInt(53);
-    } while (drawnCards.includes(card))
-    return card;
+const drawCards = (numCardsToDraw, ...drawnCards) => {
+    let cards = [];
+    while (cards.length < numCardsToDraw) {
+        const card = getRandomInt(0, 52);
+        if (!drawnCards.includes(card)) {
+            cards.push(card);
+        }
+    }
+    return cards;
 };
 
-module.exports({ deck, suits, drawACard });
+module.exports({ deck, suits, drawCards });
