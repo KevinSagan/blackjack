@@ -1,7 +1,9 @@
 "use strict";
-const express = require('express');
+const express = require('express').express;
 const MongoClient = require('mongodb').MongoClient;
 const app = express();
+
+const newGame = require('services/newGame.js')
 
 //TODO move creds out of source code
 const uri = "mongodb+srv://kevdev:dealmein@cluster0.3krit.mongodb.net/myFirstDatabase?retryWrites=true&w=majority";
@@ -12,9 +14,16 @@ client.connect().then(client => {
     
     app.use(express.json());
     
+    app.put('/newgame', (req, res) => {
+        res.send(newGame(games));
+    });
 
 
 
+
+
+
+/*
 
     app.get('/blgame', (req, res) => {
 
@@ -66,7 +75,7 @@ client.connect().then(client => {
       })
 
 
-
+*/
 
     app.listen(3000, () => {});
 }).catch(console.error)
