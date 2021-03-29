@@ -11,7 +11,7 @@ const populateASuit = (suit) => {
     for (let i = 1; i <= 13; i++) {
         deck.push({ 'suit': suit, value: i });
     }
-}
+};
 populateASuit(suits.HEARTS);
 populateASuit(suits.CLUBS);
 populateASuit(suits.DIAMONDS);
@@ -21,7 +21,7 @@ Object.freeze(deck);
 const drawCards = (numCardsToDraw, ...drawnCards) => {
     let cards = [];
     while (cards.length < numCardsToDraw) {
-        const card = getRandomInt(0, 52);
+        const card = Math.random() * Math.floor(52);
         if (!drawnCards.includes(card)) {
             cards.push(card);
         }
@@ -29,4 +29,4 @@ const drawCards = (numCardsToDraw, ...drawnCards) => {
     return cards;
 };
 
-module.exports({ deck, suits, drawCards });
+module.exports = { deck, suits, drawCards };

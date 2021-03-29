@@ -15,13 +15,13 @@ client.connect().then(client => {
     app.use(express.json());
     
     app.put('/newgame', (req, res) => {
-        res.send(newGame(games));
+        const ret = newGame(games);
+        if (ret != null) {
+            res.send(ret);
+        } else {
+            res.send('Game reset failed--contact your system administrator');
+        }
     });
-
-
-
-
-
 
 /*
 
